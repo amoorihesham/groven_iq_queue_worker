@@ -1,4 +1,3 @@
-import { config } from 'dotenv';
 import { closeConnection } from './redis/client';
 import { createQueue, createWorker } from './queue/bullmq';
 import { NotificationWorkerData } from './types';
@@ -7,10 +6,6 @@ import { cleanupOtpsJob } from './queue/jobs/clean-otps';
 import { expireInvitesJob } from './queue/jobs/expire-invites';
 import { cleanupRefreshJob } from './queue/jobs/clean-refresh-tokens';
 import { sendNotification } from './queue/notifications/service';
-
-const envFilePath = `.env.${process.env.NODE_ENV}`;
-
-config({ path: envFilePath });
 
 async function main() {
   console.info('Worker starting');

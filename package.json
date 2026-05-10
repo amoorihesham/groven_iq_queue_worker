@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "cross-env NODE_ENV=development tsx src/worker.ts",
     "build": "tsup src/worker.ts",
-    "start": "cross-env NODE_ENV=development node dist/worker.js"
+    "start": "cross-env NODE_ENV=production node dist/worker.js"
   },
   "keywords": [],
   "author": "",
