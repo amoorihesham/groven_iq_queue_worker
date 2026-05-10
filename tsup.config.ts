@@ -5,6 +5,7 @@ export default defineConfig({
   format: ['esm'],
   splitting: false,
   platform: 'node',
+  external: ['dotenv'],
   minify: true,
   clean: true,
   outDir: 'dist',
