@@ -8,24 +8,13 @@ let _transport: nodemailer.Transporter | null = null;
 function getTransport(): nodemailer.Transporter {
   if (_transport) return _transport;
 
-  const nodeEnv = process.env.NODE_ENV || 'development';
-
-  if (nodeEnv === 'development') {
-    _transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'localhost',
-      port: parseInt(process.env.SMTP_PORT || '1025', 10),
-      secure: false,
-      auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
-    });
-    return _transport;
-  }
-
   _transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || '587', 10),
-    secure: process.env.SMTP_SECURE !== 'false',
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
+    host: process.env.SMTP_HOST || 'localhost',
+    port: parseInt(process.env.SMTP_PORT || '1025', 10),
+    secure: process.env.SMTP_SECURE === 'true', // false unless explicitly set
+    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
   });
+
   return _transport;
 }
 
