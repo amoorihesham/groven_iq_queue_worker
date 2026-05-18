@@ -13,6 +13,7 @@ function getTransport(): nodemailer.Transporter {
     port: parseInt(process.env.SMTP_PORT || '1025', 10),
     secure: process.env.SMTP_SECURE === 'true', // false unless explicitly set
     auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
+    requireTLS: true,
   });
 
   return _transport;
